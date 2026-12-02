@@ -1,0 +1,34 @@
+digraph ER {
+  graph [rankdir=LR, splines=spline, nodesep=0.5, ranksep=0.9, bgcolor="white", fontname="Helvetica", pad=0.3];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+  empresas [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2f5d8a">
+    <tr><td bgcolor="#2f5d8a"><font color="white"><b>empresas</b></font></td></tr>
+    <tr><td align="left"><u>id</u> PK</td></tr><tr><td align="left">cif (único)</td></tr><tr><td align="left">nombre, sector</td></tr><tr><td align="left">direccion, localidad</td></tr><tr><td align="left">telefono, email_contacto</td></tr><tr><td align="left">persona_contacto, activa</td></tr></table>>];
+  usuarios [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2f5d8a">
+    <tr><td bgcolor="#2f5d8a"><font color="white"><b>usuarios</b></font></td></tr>
+    <tr><td align="left"><u>id</u> PK</td></tr><tr><td align="left">email (único)</td></tr><tr><td align="left">password_hash</td></tr><tr><td align="left">nombre, apellidos</td></tr><tr><td align="left">rol (coordinador | alumno |</td></tr><tr><td align="left">  tutor_docente | tutor_empresa)</td></tr><tr><td align="left"><i>empresa_id</i> FK (nulo)</td></tr><tr><td align="left">activo, creado_en</td></tr></table>>];
+  alumnos [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2f5d8a">
+    <tr><td bgcolor="#2f5d8a"><font color="white"><b>alumnos</b></font></td></tr>
+    <tr><td align="left"><u><i>usuario_id</i></u> PK, FK</td></tr><tr><td align="left">dni (único)</td></tr><tr><td align="left">ciclo, curso_academico</td></tr><tr><td align="left">horas_requeridas</td></tr></table>>];
+  plazas [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2f5d8a">
+    <tr><td bgcolor="#2f5d8a"><font color="white"><b>plazas</b></font></td></tr>
+    <tr><td align="left"><u>id</u> PK</td></tr><tr><td align="left"><i>empresa_id</i> FK</td></tr><tr><td align="left">perfil, descripcion</td></tr><tr><td align="left">num_plazas, curso_academico</td></tr></table>>];
+  asignaciones [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#b5651d">
+    <tr><td bgcolor="#b5651d"><font color="white"><b>asignaciones</b></font></td></tr>
+    <tr><td align="left"><u>id</u> PK</td></tr><tr><td align="left"><i>alumno_id</i> FK</td></tr><tr><td align="left"><i>plaza_id</i> FK</td></tr><tr><td align="left"><i>tutor_docente_id</i> FK</td></tr><tr><td align="left"><i>tutor_empresa_id</i> FK</td></tr><tr><td align="left">fecha_inicio, fecha_fin</td></tr><tr><td align="left">estado</td></tr></table>>];
+  registros_horas [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2f5d8a">
+    <tr><td bgcolor="#2f5d8a"><font color="white"><b>registros_horas</b></font></td></tr>
+    <tr><td align="left"><u>id</u> PK</td></tr><tr><td align="left"><i>asignacion_id</i> FK</td></tr><tr><td align="left">fecha (única por asignación)</td></tr><tr><td align="left">horas, tareas</td></tr><tr><td align="left">estado, comentario</td></tr><tr><td align="left"><i>validado_por</i> FK, validado_en</td></tr></table>>];
+  valoraciones [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#2f5d8a">
+    <tr><td bgcolor="#2f5d8a"><font color="white"><b>valoraciones</b></font></td></tr>
+    <tr><td align="left"><u>id</u> PK</td></tr><tr><td align="left"><i>asignacion_id</i> FK (único)</td></tr><tr><td align="left">puntualidad, actitud</td></tr><tr><td align="left">conocimientos_tecnicos</td></tr><tr><td align="left">trabajo_en_equipo, iniciativa</td></tr><tr><td align="left">observaciones, fecha</td></tr></table>>];
+  empresas -> plazas [label="1 : N"];
+  empresas -> usuarios [label="1 : N"];
+  usuarios -> alumnos [arrowhead=tee, arrowtail=tee, label="1 : 1"];
+  alumnos -> asignaciones [label="1 : N"];
+  plazas -> asignaciones [label="1 : N"];
+  usuarios -> asignaciones [label="1 : N (2 tutores)"];
+  asignaciones -> registros_horas [label="1 : N"];
+  asignaciones -> valoraciones [arrowhead=tee, arrowtail=tee, label="1 : 0..1"];
+}
